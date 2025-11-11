@@ -26,22 +26,25 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ### Manual Installation
 
 1. **Install Python 3.8+**
+
    ```bash
    # Download from https://www.python.org/downloads/
    ```
 
 2. **Create virtual environment**
+
    ```bash
    python -m venv ost2pst_env
-   
+
    # Windows
    ost2pst_env\Scripts\activate
-   
+
    # Linux/macOS
    source ost2pst_env/bin/activate
    ```
 
 3. **Install dependencies**
+
    ```bash
    pip install -r requirements.txt
    ```
@@ -90,6 +93,7 @@ After installation, you can use the created batch files:
 The tool uses multiple conversion approaches in order of preference:
 
 ### 1. pypff Library Method
+
 - **Best option** when available
 - Uses libpff (libpst) Python bindings
 - Handles complex PST/OST structures properly
@@ -101,6 +105,7 @@ pip install pypff
 ```
 
 ### 2. pyesedb Method
+
 - **Good fallback** for ESE database access
 - Treats OST as an ESE (Extensible Storage Engine) database
 - Can extract raw email data from database tables
@@ -111,6 +116,7 @@ pip install pyesedb
 ```
 
 ### 3. Custom Implementation
+
 - **Always available** fallback method
 - Pure Python implementation
 - Scans file for email patterns and headers
@@ -134,6 +140,7 @@ OST2PST/
 ## Supported Features
 
 ### Email Elements
+
 - ✅ Email headers (From, To, Subject, Date)
 - ✅ Email body content
 - ✅ Basic attachments (with pypff method)
@@ -142,6 +149,7 @@ OST2PST/
 - ⚠️ Contacts (basic support)
 
 ### File Formats
+
 - ✅ OST files (all versions)
 - ✅ PST output format
 - ✅ Large files (>2GB)
@@ -150,11 +158,13 @@ OST2PST/
 ## Limitations
 
 1. **Custom Method Limitations**:
+
    - May not preserve complex formatting
    - Folder structure might be simplified
    - Some metadata may be lost
 
 2. **Library Dependencies**:
+
    - pypff may require compilation on some systems
    - Some libraries work better on specific OS versions
 
@@ -167,6 +177,7 @@ OST2PST/
 ### Common Issues
 
 **1. "pypff not found" Error**
+
 ```bash
 # Try alternative installation methods
 pip install --upgrade pip setuptools wheel
@@ -177,6 +188,7 @@ conda install -c conda-forge pypff
 ```
 
 **2. "Access Denied" on OST File**
+
 ```bash
 # Ensure OST file is not in use
 # Close Outlook completely
@@ -184,12 +196,14 @@ conda install -c conda-forge pypff
 ```
 
 **3. Large Memory Usage**
+
 ```bash
 # For very large OST files, use streaming mode
 python enhanced_ost2pst_converter.py --method custom input.ost output.pst
 ```
 
 **4. Incomplete Conversion**
+
 ```bash
 # Check log file for details
 cat ost2pst_conversion.log
@@ -201,6 +215,7 @@ python enhanced_ost2pst_converter.py --method pyesedb input.ost output.pst
 ### Debug Mode
 
 Enable detailed logging:
+
 ```bash
 python enhanced_ost2pst_converter.py input.ost output.pst --verbose
 ```
@@ -208,7 +223,7 @@ python enhanced_ost2pst_converter.py input.ost output.pst --verbose
 ## Performance
 
 | File Size | Method | Typical Time | Memory Usage |
-|-----------|--------|--------------|--------------|
+| --------- | ------ | ------------ | ------------ |
 | <100MB    | pypff  | 1-5 min      | 200-500MB    |
 | <100MB    | custom | 2-10 min     | 100-300MB    |
 | 1-5GB     | pypff  | 10-60 min    | 500MB-2GB    |
