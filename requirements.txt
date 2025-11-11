@@ -1,0 +1,21 @@
+# Requirements for OST to PST Converter
+# Install with: pip install -r requirements.txt
+
+# Core dependencies
+pypff>=20210114  # For PST file handling
+pyesedb>=20210425  # For ESE database operations
+olefile>=0.46  # For OLE file handling
+python-magic>=0.4.24  # For file type detection
+
+# Email handling
+email-validator>=1.1.3
+eml-parser>=1.0.10
+
+# Utility libraries
+tqdm>=4.62.3  # Progress bars
+click>=8.0.3  # CLI interface
+colorama>=0.4.4  # Colored output
+
+# Optional advanced libraries (install manually if needed)
+# libpst-python  # Requires compilation
+# exchangelib  # For Exchange integration
